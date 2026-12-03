@@ -28,4 +28,8 @@
     var w=hv.querySelector('[class^="elfsight-app"]');
     if(w&&w.offsetHeight<60){w.style.display='none';var v=hv.querySelector('video');if(v)v.hidden=false;}
   },6000);}
+  var tt=document.createElement('button');tt.className='to-top';tt.type='button';tt.setAttribute('aria-label','Back to top');
+  tt.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});document.body.appendChild(tt);
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>700)},{passive:true});
 })();
